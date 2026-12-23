@@ -1,9 +1,9 @@
-import logging
 import mediapipe as mp
 from mediapipe.tasks import python
 from mediapipe.tasks.python import vision
 
-logger = logging.getLogger(__name__)
+from helper.logger import logger
+
 
 def _on_result(result, output_image: mp.Image, timestamp_ms: int):
     print(f"Detected {len(result.hand_landmarks)} hand(s) at {timestamp_ms} ms")

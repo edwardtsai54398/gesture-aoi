@@ -33,7 +33,7 @@ def on_detect_landmarks(result, output_image: mp.Image, timestamp_ms: int):
 
 
 def main() -> None:
-    with create_landmarker(on_detect_landmarks) as landmarker, open_camera(0) as cap:
+    with create_landmarker(result_callback=on_detect_landmarks) as landmarker, open_camera(0) as cap:
         while True:
             # 量讀鏡頭時間
             read_cap_start = time.perf_counter()
